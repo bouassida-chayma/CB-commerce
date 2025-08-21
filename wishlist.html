@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liked Items - CB-Commerce</title>
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+    <nav>
+        <img src="logo.png" alt="logo"  width="55" height="60">
+        <div class="logo">CB-Commerce</div>
+        <ul class="nav-links">
+            <li><a href="projet.html">Home Page</a></li>
+            <li><a href="cart.html">Shopping Cart(<span id="cart-count">0</span>)</a></li>
+            <li><a href="wishlist.html">Liked Items(<span id="wishlist-count">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <section class="products">
+        <h2>Liked Items</h2>
+        <div class="product-list" id="wishlist-container">
+            <!-- Liked items will appear here -->
+        </div>
+    </section>
+
+    <script>
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        document.getElementById('cart-count').textContent = cart.length;
+        document.getElementById('wishlist-count').textContent = wishlist.length;
+
+        const container = document.getElementById('wishlist-container');
+
+        wishlist.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'product';
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p>${item.price}</p>
+                <button class="buy-btn">Buy</button>
+            `;
+            container.appendChild(div);
+
+            div.querySelector('.buy-btn').addEventListener('click', () => {
+                cart.push(item);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                document.getElementById('cart-count').textContent = cart.length;
+                alert("Added to cart!");
+            });
+        });
+    </script>
+</body>
+</html>
